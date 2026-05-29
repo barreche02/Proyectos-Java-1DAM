@@ -1,0 +1,5 @@
+cabron:cabra
+hijoputa:maquina
+madridista:barcelonista
+mierda:bien
+perro:gato
