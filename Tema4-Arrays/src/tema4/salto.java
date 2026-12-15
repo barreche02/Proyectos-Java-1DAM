@@ -7,6 +7,7 @@ import java.util.Scanner;
  * @author Roberto Fernández Sánchez
  */
 public class salto {
+
     public static void main(String[] args) {
         Scanner sc=new Scanner(System.in);
         char[]array={'o','_','_',' ','_','_',' ','_','_',' ','_'};  

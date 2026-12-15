@@ -7,6 +7,7 @@ import java.util.Scanner;
  * @author Roberto Fernández Sánchez
  */
 public class numeroSecreto {
+
     public static void main(String[] args) {
     int dado = (int) (Math.random()*100+1);
     Scanner teclado = new Scanner(System.in);

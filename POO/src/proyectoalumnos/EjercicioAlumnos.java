@@ -8,6 +8,7 @@ import java.util.Scanner;
  * @author Roberto Fernández Sánchez
  */
 public class EjercicioAlumnos {
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int resp=0, nota=0, pos=0;

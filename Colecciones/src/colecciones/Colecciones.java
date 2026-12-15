@@ -10,6 +10,7 @@ import java.util.Scanner;
  * @author Roberto Fernández Sánchez
  */
 public class Colecciones {
+
     public static void main(String[] args) {
         ArrayList<String> listaNombres = new ArrayList<>();
         ArrayList<Integer> listaNum = new ArrayList<>();

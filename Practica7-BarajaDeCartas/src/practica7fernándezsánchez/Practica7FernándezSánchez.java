@@ -14,6 +14,7 @@ import java.util.TreeSet;
  * @author Roberto Fernández Sánchez
  */
 public class Practica7FernándezSánchez {
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         ArrayList<Carta> mazoPrincipal = new ArrayList<>();

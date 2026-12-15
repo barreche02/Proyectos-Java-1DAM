@@ -7,6 +7,7 @@ import java.util.Scanner;
  * @author Roberto Fernández Sánchez
  */
 public class QuienEsQuien {
+
     public static void main(String[] args) {
     System.out.println("Bienvenido al Quién es quién");
      Scanner teclado = new Scanner(System.in);

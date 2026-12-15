@@ -7,6 +7,7 @@ import java.util.Scanner;
  * @author Roberto Fernández Sánchez
  */
 public class AdivinaLetra {
+
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
         int num=(int)(Math.random()*26+97);

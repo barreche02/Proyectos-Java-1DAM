@@ -8,6 +8,7 @@ import java.util.LinkedList;
  * @author Roberto Fernández Sánchez
  */
 public class MainDomino {
+
     public static void main(String[] args) {
         LinkedList<Ficha> fichas=new LinkedList<>();
         rellenar(fichas);

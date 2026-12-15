@@ -8,6 +8,7 @@ import java.util.Scanner;
  * @author Roberto Fernández Sánchez
  */
 public class AventuraPirata {
+
     public static void main(String[] args){
         Scanner sc = new Scanner(System.in);
         Jugador j1 = new Jugador();

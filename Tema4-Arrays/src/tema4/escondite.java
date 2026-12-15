@@ -7,6 +7,7 @@ import java.util.Scanner;
  * @author Roberto Fernández Sánchez
  */
 public class escondite {
+
     public static void main(String[] args) {
         int pos=0;
         char[][]tablero=new char[10][10];

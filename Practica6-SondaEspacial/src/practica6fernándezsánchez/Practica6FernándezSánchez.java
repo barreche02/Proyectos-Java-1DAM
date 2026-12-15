@@ -11,6 +11,7 @@ import java.io.IOException;
  * @author Roberto Fernández Sánchez
  */
 public class Practica6FernándezSánchez {
+
     public static void main(String[] args) {
         Dato datos[] = new Dato[10];
         try {

@@ -8,6 +8,7 @@ import java.util.Scanner;
  * @author Roberto Fernández Sánchez
  */
 public class RobotsMain {
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         System.out.println("Introduce el tamaño del tablero");

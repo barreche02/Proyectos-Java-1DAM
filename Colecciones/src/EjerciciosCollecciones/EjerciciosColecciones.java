@@ -14,6 +14,7 @@ import java.util.TreeSet;
  * @author Roberto Fernández Sánchez
  */
 public class EjerciciosColecciones {
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         //20 números aleatorios, que pueden repetirse, en orden de inserción

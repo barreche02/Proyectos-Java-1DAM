@@ -8,6 +8,7 @@ import java.util.Scanner;
  * @author Roberto Fernández Sánchez
  */
 public class Practica3FernándezSánchez {
+
     public static void main(String[] args) {
         int [][] mesas = new int [2][10];
         rellenar(mesas);//Rellena el array de mesas con los valores predeterminados

@@ -8,6 +8,7 @@ import java.util.Scanner;
  * @author Roberto Fernández Sánchez
  */
 public class parejas {
+
     public static void main(String[] args) {
         String[][]animales={{"serpiente","pato","perro","vaca"},
                             {"vaca","serpiente","perro","pato"}};

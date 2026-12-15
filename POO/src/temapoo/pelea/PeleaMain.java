@@ -7,6 +7,7 @@ import java.util.Scanner;
  * @author Roberto Fernández Sánchez
  */
 public class PeleaMain {
+
     public static void main(String[] args) {
         Scanner sc = new Scanner (System.in);       
         System.out.println("Introduce el nombre del jugador 1:");

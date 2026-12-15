@@ -7,7 +7,8 @@ import java.util.Scanner;
  *
  * @author Roberto Fernández Sánchez
  */
-public class HundirLaFlota {
+public class HundirLaFlota {
+
     public static void main(String[] args) {
         char[][]tablero=new char[10][10];
         rellenar(tablero);

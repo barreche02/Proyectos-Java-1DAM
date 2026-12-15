@@ -8,6 +8,7 @@ import java.util.Scanner;
  * @author Roberto Fernández Sánchez
  */
 public class arrayBidimensional {
+
     public static void main(String[] args) {
         int[][]matriz=new int[5][5];
         mostrar(matriz);

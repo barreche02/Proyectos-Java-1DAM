@@ -7,6 +7,7 @@ import java.util.Scanner;
  * @author Roberto Fernández Sánchez
  */
 public class LigaFantasy {
+
     public static void main(String[] args) {
         int ran;
         String [] nombresFutbolistas={"Isco","Messi", "Ronaldo", "Neymar", "Mbappé", "Haaland", "Benzema", "Lewandowski", "Suárez", "Griezmann", "DiMaría", "Kane", "Modrić", "DeBruyne", "Pogba", "Casemiro", "Kroos", "Iniesta", "Xavi", "Pedri", "Gavi", "Saka", "Ramos", "Marcelo", "Alves", "Maldini", "Piqué", "Totti", "Henry", "Drogba", "Kaká", "Rivaldo", "Tevez", "Neuer", "Buffon", "Courtois", "Oblak", "Ederson", "Ter Stegen", "Handanović", "Donnarumma", "Lloris"};

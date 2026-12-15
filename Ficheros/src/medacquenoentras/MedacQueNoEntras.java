@@ -13,6 +13,7 @@ import java.util.Scanner;
  * @author Roberto Fernández Sánchez
  */
 public class MedacQueNoEntras {
+
     public static void main(String[] args){
         Scanner sc = new Scanner(System.in);
         char resp =' ';

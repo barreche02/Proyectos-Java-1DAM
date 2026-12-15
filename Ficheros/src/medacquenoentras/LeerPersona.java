@@ -9,6 +9,7 @@ import java.io.IOException;
  * @author Roberto Fernández Sánchez
  */
 public class LeerPersona {
+
     public static void main(String[] args) {
         try{
            FileReader fr = new FileReader("personas.txt");

@@ -7,6 +7,7 @@ import java.util.Scanner;
  * @author Roberto Fernández Sánchez
  */
 public class ahorcado {
+
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
         char[]array={'a','r','b','o','l'};

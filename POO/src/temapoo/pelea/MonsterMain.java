@@ -5,6 +5,7 @@ package temapoo.pelea;
  * @author Roberto Fernández Sánchez
  */
 public class MonsterMain {
+
     public static void main(String[] args) {
         Monster m = new Monster("demogorgon", 30, 5);
         Jugador j1 = new Jugador("kiko",10);

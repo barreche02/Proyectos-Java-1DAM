@@ -7,6 +7,7 @@ import java.util.Scanner;
  * @author Roberto Fernández Sánchez
  */
 public class EntrarEspaña {
+
     public static void main(String[] args) {
         /*Persona p1 = new Persona("kiko","777");
         Persona p2 = new Persona("kiko","777");

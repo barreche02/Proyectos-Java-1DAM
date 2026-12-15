@@ -7,7 +7,8 @@ import java.util.Scanner;
  *
  * @author Roberto Fernández Sánchez
  */
-public class Cluedo {
+public class Cluedo {
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         Personaje[]personajes=new Personaje[6];

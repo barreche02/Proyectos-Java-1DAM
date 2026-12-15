@@ -6,7 +6,8 @@ import java.util.Scanner;
  *
  * @author Roberto Fernández Sánchez
  */
-public class sieteyMedio {
+public class sieteyMedio {
+
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
         int resp=0;

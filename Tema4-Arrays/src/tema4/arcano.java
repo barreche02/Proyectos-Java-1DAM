@@ -8,6 +8,7 @@ import java.util.Scanner;
  * @author Roberto Fernández Sánchez
  */
 public class arcano {
+
     public static void main(String[] args) {
         int col=4;
         int fila=0;

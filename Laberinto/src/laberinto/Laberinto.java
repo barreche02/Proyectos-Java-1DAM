@@ -8,6 +8,7 @@ import java.util.Scanner;
  * @author Roberto Fernández Sánchez
  */
 public class Laberinto {
+
     public static void main(String[] args) {
         char[][]laberinto=new char[10][10];
         rellenar(laberinto);

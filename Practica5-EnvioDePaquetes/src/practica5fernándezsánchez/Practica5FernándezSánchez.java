@@ -7,6 +7,7 @@ import java.util.Scanner;
  * @author Roberto Fernández Sánchez
  */
 public class Practica5FernándezSánchez {
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         Envio[]envios=new Envio[20];
