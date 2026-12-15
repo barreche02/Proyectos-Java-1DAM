@@ -6,7 +6,7 @@ import java.util.Scanner;
  *
  * @author Roberto Fernández Sánchez
  */
-public class sieteyMedio {
+public class sieteyMedio {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
         int resp=0;
@@ -35,7 +35,9 @@ public class sieteyMedio {
                  System.out.println("1. Coger carta  2. Plantarse"); 
                  jug =teclado.nextInt();
                }else{
-                   System.out.println("Has perdido");
+                   if(puntuacion>7.5){
+                       System.out.println("Te has pasado de 7 y medio. Has perdido");
+                   }
                    jug=2;
                    
                }  
@@ -43,19 +45,22 @@ public class sieteyMedio {
                 
             
             }while(jug!=2);
+                seguir=1;
+                if(puntuacion<=7.5){
                 for (int i = 0; i < 3; i++) {
                     if (seguir==1){
                  dado2 = (int) (Math.random()*10+1);
              if(dado2<=7){
               puntuacion2=puntuacion2+dado2;
-                 System.out.println("La máquina lleva "+puntuacion);
+                 System.out.println("La máquina lleva "+puntuacion2);
              }else{
                 puntuacion2=puntuacion2+0.5;
-                 System.out.println("La máquina lleva "+puntuacion);
+                 System.out.println("La máquina lleva "+puntuacion2);
              }
-             if(puntuacion2>6){
+             if(puntuacion2>=7.5){
+                 seguir=2;
+             }else if(puntuacion2>6){
                  seguir = (int) (Math.random()*2+1);
-                  System.out.println("Seguir: "+seguir);
                  
              }   
                }
@@ -67,8 +72,9 @@ public class sieteyMedio {
                     System.out.println("¡Has ganado!");
                 }else if(puntuacion==puntuacion2){
                     System.out.println("Empate");
-                }else if(puntuacion<=7.5){
-                  System.out.println("Has perdido");            
+                }else{
+                  System.out.println("Has perdido");
+                }
                 }
             }
          puntuacion=0;

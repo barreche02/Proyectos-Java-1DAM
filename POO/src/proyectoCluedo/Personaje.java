@@ -68,7 +68,7 @@ public class Personaje {
         if(!culpable){
         System.out.println(localizacion);      
         }else{
-            System.out.println(sitios[(int)(Math.random())*6]);
+            System.out.println(sitios[(int)(Math.random()*6)]);
         }
         
     }

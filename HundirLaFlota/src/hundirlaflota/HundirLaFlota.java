@@ -7,7 +7,7 @@ import java.util.Scanner;
  *
  * @author Roberto Fernández Sánchez
  */
-public class HundirLaFlota {
+public class HundirLaFlota {
     public static void main(String[] args) {
         char[][]tablero=new char[10][10];
         rellenar(tablero);
@@ -33,7 +33,7 @@ public class HundirLaFlota {
         do{
         fila = (int) (Math.random()*9);
         col = (int) (Math.random()*9);   
-        }while(tablero[fila][col]=='L'&&tablero[fila][col+1]=='L');
+        }while(!(tablero[fila][col]=='A'&&tablero[fila][col+1]=='A'));
         tablero[fila][col]='S'; 
         tablero[fila][col+1]='S'; 
         do{
@@ -72,6 +72,14 @@ public class HundirLaFlota {
         col=sc.nextInt();
         System.out.println("Coordenada de la fila (0-9):");
         fila=sc.nextInt();
+        if(fila<0||fila>9||col<0||col>9){
+            System.out.println("Coordenadas fuera del tablero: usa números del 0 al 9");
+            continue;
+        }
+        if(vacio[fila][col]!=' '){
+            System.out.println("Ya habías disparado ahí");
+            continue;
+        }
         char letra=tablero[fila][col];
         switch(letra){
             case 'A':
@@ -100,9 +108,10 @@ public class HundirLaFlota {
                 if(contB==2){
                     System.out.println("¡Tocado y hundido!");
                     cont++;
-                }
+                }else{
                 System.out.println("¡Tocado!");
                 contB++;
+                }
                 tablero[fila][col]='A';
                 vacio[fila][col]='B';
                 break;

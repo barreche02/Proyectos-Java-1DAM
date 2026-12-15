@@ -7,14 +7,14 @@ import java.util.Scanner;
  *
  * @author Roberto Fernández Sánchez
  */
-public class Cluedo {
+public class Cluedo {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         Personaje[]personajes=new Personaje[6];
         rellenar(personajes);
         int random = (int) (Math.random()*personajes.length);
         personajes[random].setCulpable(true);
-        System.out.println(Arrays.toString(personajes));
+        System.out.println("Sospechosos: "+Arrays.toString(personajes));
         int resp=0, rand;
         String nombre;
         do{
@@ -46,11 +46,17 @@ public class Cluedo {
                     System.out.println("Opción no válida");
             }
             if(resp!=3){
-            do{
-            rand=(int)(Math.random()*6);
-            System.out.println("El asesino ha matado a "+personajes[rand].getNombre());
-            }while(personajes[rand]==null||personajes[rand].isCulpable());
-            personajes[rand]=null;    
+                if(vivosInocentes(personajes)==0){
+                    System.out.println("El asesino ha acabado con todos. Has perdido");
+                    System.out.println("El culpable era: "+ personajes[random].getNombre());
+                    resp=3;
+                }else{
+                    do{
+                        rand=(int)(Math.random()*6);
+                    }while(personajes[rand]==null||personajes[rand].isCulpable());
+                    System.out.println("El asesino ha matado a "+personajes[rand].getNombre());
+                    personajes[rand]=null;
+                }
             }         
         }while(resp!=3);
     }
@@ -60,6 +66,16 @@ public class Cluedo {
         for (int i = 0; i < personajes.length; i++) {
             personajes[i]=new Personaje(nombres[i]);
         }
+    }
+
+    private static int vivosInocentes(Personaje[] personajes) {
+        int vivos=0;
+        for (Personaje p : personajes) {
+            if(p!=null&&!p.isCulpable()){
+                vivos++;
+            }
+        }
+        return vivos;
     }
 
     private static void preguntar(Personaje[] personajes) {

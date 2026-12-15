@@ -7,15 +7,17 @@ import java.util.Scanner;
  * @author Roberto Fernández Sánchez
  */
 public class practica1B {
+    // Un solo Scanner para todo el programa: si cada juego abre el suyo, se pierden datos del teclado
+    private static final Scanner sc = new Scanner(System.in);
+
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
         int ptos1=0, ptos2=0, ptos3=0;
         int resp=0;
         System.out.println("Bienvenido a los juegos de matrices");
         System.out.println("Introduce tu nombre");
         String nombre =sc.next();
         do{
-         System.out.println("1. BuscaMedac  2. MemoryPez  3. Sudoku (sin terminar)  4. Puntuaciones (sin terminar)  5. Salir");
+         System.out.println("1. BuscaMedac  2. MemoryPez  3. Sudoku  4. Puntuaciones  5. Salir");
         resp =sc.nextInt();
         switch  (resp){
             case 1:
@@ -25,13 +27,13 @@ public class practica1B {
                 ptos2= memoryPez();
                 break;
             case 3:
-                ptos3= sugoku();
+                ptos3= sudoku();
                 break;
             case 4:
-                System.out.println(puntuaciones(ptos1,ptos2,ptos3));
+                System.out.println(puntuaciones(nombre,ptos1,ptos2,ptos3));
                 break;
             case 5:
-                
+                System.out.println("¡Hasta luego, "+nombre+"!");
                 break;
         }   
         }while(resp!=5);     
@@ -65,7 +67,6 @@ public class practica1B {
 
     private static int buscaMedac() {
         int ptos1 =5;
-        Scanner sc = new Scanner(System.in);
         char [][]tablero=new char[3][3];
         char [][]tablero1={{'_','_','_'},{'_','_','_'},{'_','_','_'}};
         rellenar(tablero);
@@ -75,6 +76,14 @@ public class practica1B {
             System.out.println("Introduce una coordenada");  
             int fila=sc.nextInt();
             int col=sc.nextInt();
+            if(!dentro(fila,col)){
+                System.out.println("Esa casilla no existe: usa números del 0 al 2");
+                continue;
+            }
+            if(tablero1[fila][col]=='X'){
+                System.out.println("Esa casilla ya la habías destapado");
+                continue;
+            }
             if(tablero[fila][col]=='B'){
                 System.out.println("¡Bomba!");
                 mostrar(tablero);
@@ -92,7 +101,6 @@ public class practica1B {
     private static int memoryPez() {
         int ptos2=-2;
         int turnos=0, cont=0;
-        Scanner sc = new Scanner(System.in);
         int[][] tablero={{2,5,1},{4,3,2},{5,1,4}};
         int[][] tablero1=new int [3][3];
         //mostrar1(tablero);System.out.println("");
@@ -104,6 +112,14 @@ public class practica1B {
             System.out.println("Segunda coordenada");
             int fila2=sc.nextInt();
             int col2=sc.nextInt();
+            if(!dentro(fila1,col1)||!dentro(fila2,col2)){
+                System.out.println("Esa casilla no existe: usa números del 0 al 2");
+                continue;
+            }
+            if((fila1==fila2&&col1==col2)||tablero1[fila1][col1]!=0||tablero1[fila2][col2]!=0){
+                System.out.println("Elige dos casillas distintas que no estén destapadas");
+                continue;
+            }
             if(tablero[fila1][col1]==tablero[fila2][col2]){
                cont++;
                tablero1[fila1][col1]=tablero[fila1][col1];
@@ -126,12 +142,61 @@ public class practica1B {
         
     }
 
-    private static int sugoku() {
-        throw new UnsupportedOperationException("Este juego todavía no está hecho"); // Pendiente
+    // Sudoku de 4x4: en cada fila, columna y cuadrado de 2x2 van los números del 1 al 4.
+    // Los 0 son los huecos que tiene que rellenar el jugador. Con 3 fallos, pierde.
+    private static int sudoku() {
+        int[][] solucion={{1,2,3,4},{3,4,1,2},{2,1,4,3},{4,3,2,1}};
+        int[][] tablero={{1,0,3,0},{0,4,0,2},{2,0,4,0},{0,3,0,1}};
+        int fallos=0;
+        while(fallos<3&&!completo(tablero)){
+            mostrar1(tablero);
+            System.out.println("Fila (0-3), columna (0-3) y número (1-4):");
+            int fila=sc.nextInt();
+            int col=sc.nextInt();
+            int num=sc.nextInt();
+            if(fila<0||fila>3||col<0||col>3||num<1||num>4){
+                System.out.println("Valores fuera de rango");
+            }else if(tablero[fila][col]!=0){
+                System.out.println("Esa casilla ya está rellena");
+            }else if(solucion[fila][col]==num){
+                tablero[fila][col]=num;
+                System.out.println("¡Correcto!");
+            }else{
+                fallos++;
+                System.out.println("Ese número no va ahí. Fallos: "+fallos+" de 3");
+            }
+        }
+        if(completo(tablero)){
+            mostrar1(tablero);
+            System.out.println("¡Has resuelto el sudoku!");
+            System.out.println("Has sumado 5 puntos");
+            return 5;
+        }
+        System.out.println("Has perdido");
+        return -2;
     }
 
-    private static boolean puntuaciones(int ptos1, int ptos2, int ptos3) {
-        throw new UnsupportedOperationException("Este juego todavía no está hecho"); // Pendiente
+    private static boolean completo(int[][] tablero) {
+        for (int i = 0; i < tablero.length; i++) {
+            for (int j = 0; j < tablero[0].length; j++) {
+                if(tablero[i][j]==0){
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    private static boolean dentro(int fila, int col) {
+        return fila>=0&&fila<3&&col>=0&&col<3;
+    }
+
+    private static String puntuaciones(String nombre, int ptos1, int ptos2, int ptos3) {
+        return "Puntuaciones de "+nombre+"\n"
+                + "  BuscaMedac: "+ptos1+"\n"
+                + "  MemoryPez:  "+ptos2+"\n"
+                + "  Sudoku:     "+ptos3+"\n"
+                + "  Total:      "+(ptos1+ptos2+ptos3);
     }
 
     private static void mostrar1(int[][] tablero) {

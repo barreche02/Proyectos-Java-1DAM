@@ -16,7 +16,7 @@ Todos son programas de consola: se juega o se usa escribiendo en el teclado.
 | [**Practica2-BuscaLaBomba**](Practica2-BuscaLaBomba) | Encuentra la bomba escondida en un array, y otros ejercicios para recorrer, invertir y desplazar arrays. | Arrays |
 | [**Practica4-Tamagotchi**](Practica4-Tamagotchi) | Cuida de cinco mascotas: dales de comer, juega con ellas y mándalas a dormir antes de que el tiempo acabe con ellas. | Clases y objetos |
 | [**Tema3-ControlDeFlujo**](Tema3-ControlDeFlujo) | Siete y medio contra la máquina, Quién es quién, adivina el número y adivina la letra. | Condicionales y bucles |
-| [**Tema4-Arrays**](Tema4-Arrays) | Ahorcado, el escondite con un fantasma que cambia de sitio, parejas, salto de obstáculos, el juego del arcano y un menú con BuscaMedac y MemoryPez. | Arrays y matrices |
+| [**Tema4-Arrays**](Tema4-Arrays) | Ahorcado, el escondite con un fantasma que cambia de sitio, parejas, salto de obstáculos, el juego del arcano y un menú con BuscaMedac, MemoryPez y un sudoku de 4 × 4 con marcador de puntos. | Arrays y matrices |
 
 ## Aplicaciones
 
