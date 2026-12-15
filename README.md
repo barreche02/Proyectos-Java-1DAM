@@ -1,10 +1,16 @@
 # Proyectos de Java · 1º de DAM
 
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white) ![NetBeans](https://img.shields.io/badge/NetBeans-1B6AC6?style=flat-square&logo=apachenetbeanside&logoColor=white) ![Consola](https://img.shields.io/badge/Programas-de_consola-4D4D4D?style=flat-square)
+![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white) ![NetBeans](https://img.shields.io/badge/NetBeans-1B6AC6?style=flat-square&logo=apachenetbeanside&logoColor=white) ![Consola](https://img.shields.io/badge/Programas-de_consola-4D4D4D?style=flat-square) ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white) ![JUnit](https://img.shields.io/badge/JUnit_5-25A162?style=flat-square&logo=junit5&logoColor=white)
 
-Una selección de los programas que hice en Programación durante el primer curso de Desarrollo de Aplicaciones Multiplataforma (DAM), en Davante Medac (Málaga). Están ordenados de más sencillo a más completo, así que se ve cómo fui aprendiendo: de los bucles y los arrays a las clases, las colecciones y los ficheros.
+Una selección de los programas que hice en Programación durante el primer curso de Desarrollo de Aplicaciones Multiplataforma (DAM), en Davante Medac (Málaga). Están ordenados de más sencillo a más completo, así que se ve cómo fui aprendiendo: de los bucles y los arrays a las clases, las colecciones, los ficheros y las bases de datos.
 
-Todos son programas de consola: se juega o se usa escribiendo en el teclado.
+Casi todos son programas de consola: se juega o se usa escribiendo en el teclado. La Pokédex, el proyecto final, también tiene ventana y base de datos.
+
+## Proyecto final: Pokédex
+
+[![Ventana de la Pokédex](Pokedex/docs/ventana.png)](Pokedex)
+
+[**Pokedex**](Pokedex) junta todo lo del curso en un solo programa. Es un gestor de entrenadores Pokémon con equipos de hasta 6, donde se puede capturar, subir de nivel, liberar y hacer combates con ventajas de tipo. Los datos se guardan en **MySQL** y se puede usar por consola o con una **ventana hecha con Swing**. Incluye herencia, un `enum`, excepciones propias, JDBC, ficheros y 23 pruebas con **JUnit**. Su [README](Pokedex/README.md) explica cómo crear la base de datos y ponerlo en marcha.
 
 ## Juegos
 
@@ -44,6 +50,8 @@ Cada carpeta es un proyecto de [Apache NetBeans](https://netbeans.apache.org/) c
 3. Pulsa **Run ▶**. Los proyectos están configurados para Java 24, así que necesitas el JDK 24 o una versión posterior.
 
 Los proyectos que tienen varios programas, como `POO` o `Tema4-Arrays`, se ejecutan de uno en uno: clic derecho sobre el archivo → **Run File**.
+
+La Pokédex es un proyecto Maven y necesita MySQL: los pasos están en [su README](Pokedex/README.md).
 
 ## Autor
 
