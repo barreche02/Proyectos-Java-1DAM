@@ -53,6 +53,11 @@ Los proyectos que tienen varios programas, como `POO` o `Tema4-Arrays`, se ejecu
 
 La Pokédex es un proyecto Maven y necesita MySQL: los pasos están en [su README](Pokedex/README.md).
 
+## Licencia
+
+[MIT](LICENSE): puedes usar y modificar el código siempre que mantengas mi nombre.
+
+
 ## Autor
 
 Roberto Fernández Sánchez, estudiante de Desarrollo de Aplicaciones Multiplataforma en Málaga. [GitHub](https://github.com/barreche02) · [LinkedIn](https://www.linkedin.com/in/roberto-fern%C3%A1ndez-s%C3%A1nchez)
