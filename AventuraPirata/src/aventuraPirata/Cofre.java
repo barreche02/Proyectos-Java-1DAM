@@ -1,12 +1,8 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package aventuraPirata;
 
 /**
  *
- * @author mnedac
+ * @author Roberto Fernández Sánchez
  */
 public class Cofre extends Elemento implements Interactuar{
     private boolean cerrado;
@@ -21,7 +17,7 @@ public class Cofre extends Elemento implements Interactuar{
 
     @Override
     public void accion() {
-        System.out.println("Has abierto un cofre y has ganado 2 monedas");
+        System.out.println("Has abierto un cofre y has ganado 2 monedas.");
         cerrado=false;
     }
     

@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
- */
 package aventuraPirata;
 
 import java.util.Arrays;
@@ -9,13 +5,9 @@ import java.util.Scanner;
 
 /**
  *
- * @author mnedac
+ * @author Roberto Fernández Sánchez
  */
 public class AventuraPirata {
-
-    /**
-     * @param args the command line arguments
-     */
     public static void main(String[] args){
         Scanner sc = new Scanner(System.in);
         Jugador j1 = new Jugador();
@@ -32,22 +24,22 @@ public class AventuraPirata {
         j.luchar();
         s.accion();
         c.accion();
-        System.out.println("inserta la primera nota (0-6 == Do-Si)");
+        System.out.println("Introduce la primera nota (0-6 = Do-Si)");
         int nota1=sc.nextInt();
-        System.out.println("inserta la segunda nota");
+        System.out.println("Introduce la segunda nota");
         int nota2=sc.nextInt();
-        System.out.println("inserta la tercera nota");
+        System.out.println("Introduce la tercera nota");
         int nota3=sc.nextInt();
         if(nota1==s.getRand1()  && nota2==s.getRand2()  && nota3==s.getRand3()){
-            System.out.println("has ganado");
+            System.out.println("¡Has ganado!");
         }else{
-            System.out.println("has perdido");
+            System.out.println("Has perdido");
         }
         /*
         do{
-            System.out.println("Dime coord Y");
+            System.out.println("Dime la coordenada X");
             posNuevaX=sc.nextInt();
-            System.out.println("Dime coord Y");
+            System.out.println("Dime la coordenada Y");
             posNuevaY=sc.nextInt();
             if(tablero[posNuevaX][posNuevaY].getLetra()=='_'){
                 tablero[posX][posY]=new Agua();

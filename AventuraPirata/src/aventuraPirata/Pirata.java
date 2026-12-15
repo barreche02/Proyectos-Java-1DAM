@@ -1,12 +1,8 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package aventuraPirata;
 
 /**
  *
- * @author mnedac
+ * @author Roberto Fernández Sánchez
  */
 public class Pirata extends Elemento implements Pelear{
 
@@ -20,7 +16,7 @@ public class Pirata extends Elemento implements Pelear{
 
     @Override
     public void luchar() {
-        System.out.println("luchando");
+        System.out.println("Luchando...");
     }
 
     public boolean isVivo() {

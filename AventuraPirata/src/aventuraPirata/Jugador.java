@@ -1,12 +1,8 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package aventuraPirata;
 
 /**
  *
- * @author mnedac
+ * @author Roberto Fernández Sánchez
  */
 public class Jugador extends Elemento implements Pelear{
     private int vida=20;
@@ -20,10 +16,10 @@ public class Jugador extends Elemento implements Pelear{
     
     @Override
     public void luchar() {
-        System.out.println("Peleando con el pirata");
+        System.out.println("Peleando con el pirata...");
         int ra = (int)(Math.random()*3);
         vida-=ra;
-        System.out.println("Vida restante = "+vida);
+        System.out.println("Vida restante: "+vida);
     }
     
 }

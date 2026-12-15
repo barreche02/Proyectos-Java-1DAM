@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package aventuraPirata;
 
 import javax.sound.midi.MidiChannel;
@@ -10,7 +6,7 @@ import javax.sound.midi.Synthesizer;
 
 /**
  *
- * @author mnedac
+ * @author Roberto Fernández Sánchez
  */
 public class Sirena extends Elemento implements Interactuar{
     private int rand1;
@@ -46,7 +42,7 @@ public class Sirena extends Elemento implements Interactuar{
     sintetizador.close();
     
 }   catch(Exception e){
-        System.out.println("ha petao");
+        System.out.println("No se ha podido reproducir la canción de la sirena");
     }
    }
 
