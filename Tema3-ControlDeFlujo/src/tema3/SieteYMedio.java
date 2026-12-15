@@ -1,12 +1,13 @@
 package tema3;
 
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 /**
  *
  * @author Roberto Fernández Sánchez
  */
-public class sieteyMedio {
+public class SieteYMedio {
 
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
@@ -18,7 +19,7 @@ public class sieteyMedio {
         
         do{
        System.out.println("1. Jugar  2. Salir");      
-       resp =teclado.nextInt();
+       resp =leerEntero(teclado);
             if (resp==1){
                 do{
              System.out.println("Coges una carta");
@@ -34,7 +35,7 @@ public class sieteyMedio {
                System.out.println("Tienes "+ puntuacion);
                if(puntuacion<7.5){
                  System.out.println("1. Coger carta  2. Plantarse"); 
-                 jug =teclado.nextInt();
+                 jug =leerEntero(teclado);
                }else{
                    if(puntuacion>7.5){
                        System.out.println("Te has pasado de 7 y medio. Has perdido");
@@ -84,4 +85,16 @@ public class sieteyMedio {
         System.out.println("Fin del juego");
     }
     
+
+    // Pide un número entero y no deja seguir hasta que se escriba uno válido
+    private static int leerEntero(Scanner sc) {
+        while (true) {
+            try {
+                return sc.nextInt();
+            } catch (InputMismatchException e) {
+                System.out.println("Eso no es un número. Prueba otra vez:");
+                sc.next();
+            }
+        }
+    }
 }

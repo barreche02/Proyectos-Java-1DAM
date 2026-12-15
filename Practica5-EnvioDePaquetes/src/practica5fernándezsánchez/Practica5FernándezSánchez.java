@@ -1,5 +1,6 @@
 package practica5fernándezsánchez;
 
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 /**
@@ -15,14 +16,14 @@ public class Practica5FernándezSánchez {
         int resp;
         do{
             System.out.println("1. Envío general  2. Envío exprés  3. Envío internacional  4. Mostrar envíos  5. Salir");
-            resp=sc.nextInt();
+            resp=leerEntero(sc);
             switch(resp){
                 case 1:           
                     if(numEnvios<20){
                         System.out.println("Introduce el peso");
-                    double peso=sc.nextDouble();
+                    double peso=leerDecimal(sc);
                     System.out.println("Introduce la distancia");
-                    int distancia=sc.nextInt();
+                    int distancia=leerEntero(sc);
                     envios[numEnvios]=new Envio(distancia, peso);
                     numEnvios++;    
                     }else{
@@ -33,11 +34,11 @@ public class Practica5FernándezSánchez {
                 case 2:
                     if(numEnvios<20){
                         System.out.println("Introduce el peso");
-                    double peso=sc.nextDouble();
+                    double peso=leerDecimal(sc);
                     System.out.println("Introduce la distancia");
-                    int distancia=sc.nextInt();
+                    int distancia=leerEntero(sc);
                     System.out.println("Introduce la prioridad (1/2/3)");
-                    int prioridad=sc.nextInt();
+                    int prioridad=leerEntero(sc);
                     envios[numEnvios]=new EnvioExpress(distancia, peso, prioridad);
                     numEnvios++;
                     }else{
@@ -47,12 +48,12 @@ public class Practica5FernándezSánchez {
                 case 3:                
                     if(numEnvios<20){
                         System.out.println("Introduce el peso");
-                    double peso=sc.nextDouble();
+                    double peso=leerDecimal(sc);
                     if(peso>50){
                         System.out.println("Exceso de peso");
                     }else{
                       System.out.println("Introduce la distancia");
-                    int distancia=sc.nextInt();
+                    int distancia=leerEntero(sc);
                     envios[numEnvios]=new EnvioInternacional(distancia, peso);
                     numEnvios++;  
                     }                
@@ -79,4 +80,28 @@ public class Practica5FernándezSánchez {
         }while(resp!=5);
     }
     
+
+    // Pide un número entero y no deja seguir hasta que se escriba uno válido
+    private static int leerEntero(Scanner sc) {
+        while (true) {
+            try {
+                return sc.nextInt();
+            } catch (InputMismatchException e) {
+                System.out.println("Eso no es un número. Prueba otra vez:");
+                sc.next();
+            }
+        }
+    }
+
+    // Pide un número decimal y no deja seguir hasta que se escriba uno válido
+    private static double leerDecimal(Scanner sc) {
+        while (true) {
+            try {
+                return sc.nextDouble();
+            } catch (InputMismatchException e) {
+                System.out.println("Eso no es un número. Prueba otra vez:");
+                sc.next();
+            }
+        }
+    }
 }

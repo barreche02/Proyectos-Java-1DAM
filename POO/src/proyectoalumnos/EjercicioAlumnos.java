@@ -1,6 +1,7 @@
 package proyectoalumnos;
 
 import java.util.Arrays;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 /**
@@ -17,13 +18,13 @@ public class EjercicioAlumnos {
         //rellenar(alumnos);
         do{
             System.out.println("1. Insertar alumno  2. Ver nota por nombre  3. Ver todos los alumnos  4. Nota media  5. Eliminar alumno por nombre  6. Modificar la nota de un alumno  7. Salir");
-            resp=sc.nextInt();
+            resp=leerEntero(sc);
             switch(resp){
                 case 1:
                     System.out.println("Introduce el nombre");
                     nombre=sc.next();
                     System.out.println("Introduce la nota");
-                    nota=sc.nextInt();
+                    nota=leerEntero(sc);
                     if(pos<alumnos.length+1){
                     alumnos[pos]=new Alumno(nombre,nota);
                     pos++;   
@@ -75,7 +76,7 @@ public class EjercicioAlumnos {
                     System.out.println("Introduce el nombre");
                     nombre = sc.next();
                     System.out.println("Introduce la nueva nota");
-                    nota = sc.nextInt();
+                    nota = leerEntero(sc);
                     for (int i = 0; i < alumnos.length; i++) {
                         if(alumnos[i]!=null){
                             if(alumnos[i].getNombre().equalsIgnoreCase(nombre)){
@@ -94,4 +95,16 @@ public class EjercicioAlumnos {
         }
     }
     
+
+    // Pide un número entero y no deja seguir hasta que se escriba uno válido
+    private static int leerEntero(Scanner sc) {
+        while (true) {
+            try {
+                return sc.nextInt();
+            } catch (InputMismatchException e) {
+                System.out.println("Eso no es un número. Prueba otra vez:");
+                sc.next();
+            }
+        }
+    }
 }

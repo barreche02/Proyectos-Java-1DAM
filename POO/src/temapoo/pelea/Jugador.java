@@ -5,10 +5,10 @@ package temapoo.pelea;
  * @author Roberto Fernández Sánchez
  */
 public class Jugador {
-    String nombre;
-    int vida;
-    int fuerza;
-    int velocidad;
+    private String nombre;
+    private int vida;
+    private int fuerza;
+    private int velocidad;
     
     Jugador(String nombre){
        this.nombre=nombre;
@@ -40,5 +40,9 @@ public class Jugador {
     
     void mostrar(){
         System.out.println("Nombre: "+ nombre+", vida: "+vida);
+    }
+
+    public int getVida() {
+        return vida;
     }
 }

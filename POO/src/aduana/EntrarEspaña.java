@@ -1,5 +1,6 @@
 package aduana;
 
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 /**
@@ -24,7 +25,7 @@ public class EntrarEspaña {
         char letra;
         do {
             System.out.println("1. Entrada  2. Mostrar todas las personas  3. Búsqueda por nombre  4. Búsqueda por DNI  5. Salir");
-            resp = sc.nextInt();
+            resp = leerEntero(sc);
             switch (resp) {
                 case 1:
                     System.out.println("¿Cuál es tu nombre?");
@@ -84,4 +85,16 @@ public class EntrarEspaña {
         } while (resp != 5);
     }
 
+
+    // Pide un número entero y no deja seguir hasta que se escriba uno válido
+    private static int leerEntero(Scanner sc) {
+        while (true) {
+            try {
+                return sc.nextInt();
+            } catch (InputMismatchException e) {
+                System.out.println("Eso no es un número. Prueba otra vez:");
+                sc.next();
+            }
+        }
+    }
 }

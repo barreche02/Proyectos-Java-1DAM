@@ -1,12 +1,13 @@
 package tema4;
 
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 /**
  *
  * @author Roberto Fernández Sánchez
  */
-public class salto {
+public class Salto {
 
     public static void main(String[] args) {
         Scanner sc=new Scanner(System.in);
@@ -16,7 +17,7 @@ public class salto {
         do{
         mostrar(array);
         System.out.println("1. Avanzar  2. Saltar");
-        int resp =sc.nextInt();
+        int resp =leerEntero(sc);
         
         if(resp==1){
             cont++;
@@ -54,4 +55,16 @@ public class salto {
         }
     }
     
+
+    // Pide un número entero y no deja seguir hasta que se escriba uno válido
+    private static int leerEntero(Scanner sc) {
+        while (true) {
+            try {
+                return sc.nextInt();
+            } catch (InputMismatchException e) {
+                System.out.println("Eso no es un número. Prueba otra vez:");
+                sc.next();
+            }
+        }
+    }
 }

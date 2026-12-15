@@ -6,7 +6,7 @@ import java.util.Scanner;
  *
  * @author Roberto Fernández Sánchez
  */
-public class ahorcado {
+public class Ahorcado {
 
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);

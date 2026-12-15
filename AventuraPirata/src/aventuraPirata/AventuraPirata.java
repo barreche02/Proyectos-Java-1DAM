@@ -1,6 +1,7 @@
 package aventuraPirata;
 
 import java.util.Arrays;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 /**
@@ -26,11 +27,11 @@ public class AventuraPirata {
         s.accion();
         c.accion();
         System.out.println("Introduce la primera nota (0-6 = Do-Si)");
-        int nota1=sc.nextInt();
+        int nota1=leerEntero(sc);
         System.out.println("Introduce la segunda nota");
-        int nota2=sc.nextInt();
+        int nota2=leerEntero(sc);
         System.out.println("Introduce la tercera nota");
-        int nota3=sc.nextInt();
+        int nota3=leerEntero(sc);
         if(nota1==s.getRand1()  && nota2==s.getRand2()  && nota3==s.getRand3()){
             System.out.println("¡Has ganado!");
         }else{
@@ -39,9 +40,9 @@ public class AventuraPirata {
         /*
         do{
             System.out.println("Dime la coordenada X");
-            posNuevaX=sc.nextInt();
+            posNuevaX=leerEntero(sc);
             System.out.println("Dime la coordenada Y");
-            posNuevaY=sc.nextInt();
+            posNuevaY=leerEntero(sc);
             if(tablero[posNuevaX][posNuevaY].getLetra()=='_'){
                 tablero[posX][posY]=new Agua();
                 tablero[posNuevaX][posNuevaY]=j;
@@ -82,4 +83,16 @@ public class AventuraPirata {
         }
     }
     
+
+    // Pide un número entero y no deja seguir hasta que se escriba uno válido
+    private static int leerEntero(Scanner sc) {
+        while (true) {
+            try {
+                return sc.nextInt();
+            } catch (InputMismatchException e) {
+                System.out.println("Eso no es un número. Prueba otra vez:");
+                sc.next();
+            }
+        }
+    }
 }

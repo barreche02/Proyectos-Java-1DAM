@@ -1,13 +1,14 @@
 package tema4;
 
 import java.util.Arrays;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 /**
  *
  * @author Roberto Fernández Sánchez
  */
-public class parejas {
+public class Parejas {
 
     public static void main(String[] args) {
         String[][]animales={{"serpiente","pato","perro","vaca"},
@@ -19,15 +20,15 @@ public class parejas {
         do{
         mostrar(base);
         System.out.println("Elige una columna");
-        int col=sc.nextInt();
+        int col=leerEntero(sc);
         System.out.println("Elige una fila");
-        int filas=sc.nextInt();
+        int filas=leerEntero(sc);
         System.out.println("En esa posición está: "+ animales[filas][col]);
         System.out.println("¿Dónde está su pareja?");
         System.out.println("Elige una columna");
-        int col2=sc.nextInt();
+        int col2=leerEntero(sc);
         System.out.println("Elige una fila");
-        int filas2=sc.nextInt();
+        int filas2=leerEntero(sc);
         System.out.println("En esa posición está: "+ animales[filas2][col2]);
         if(animales[filas][col].equals(animales[filas2][col2])){
             base[filas][col]=animales[filas][col];
@@ -52,4 +53,16 @@ public class parejas {
         }
     }
     
+
+    // Pide un número entero y no deja seguir hasta que se escriba uno válido
+    private static int leerEntero(Scanner sc) {
+        while (true) {
+            try {
+                return sc.nextInt();
+            } catch (InputMismatchException e) {
+                System.out.println("Eso no es un número. Prueba otra vez:");
+                sc.next();
+            }
+        }
+    }
 }

@@ -1,6 +1,7 @@
 package proyectoCluedo;
 
 import java.util.Arrays;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 /**
@@ -20,7 +21,7 @@ public class Cluedo {
         String nombre;
         do{
             System.out.println("1. Preguntar  2. Acusar  3. Salir");
-            resp=sc.nextInt();
+            resp=leerEntero(sc);
             switch(resp){
                 case 1:
                     preguntar(personajes);
@@ -96,4 +97,16 @@ public class Cluedo {
         }
     }
     
+
+    // Pide un número entero y no deja seguir hasta que se escriba uno válido
+    private static int leerEntero(Scanner sc) {
+        while (true) {
+            try {
+                return sc.nextInt();
+            } catch (InputMismatchException e) {
+                System.out.println("Eso no es un número. Prueba otra vez:");
+                sc.next();
+            }
+        }
+    }
 }

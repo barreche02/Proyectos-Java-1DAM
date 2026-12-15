@@ -6,6 +6,7 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 /**
@@ -20,7 +21,7 @@ public class AgendaMain {
         File f = new File("setup.txt");
         do {
             System.out.println("1. Configurar tamaño  2. Insertar contacto  3. Ver contactos  4. Copiar la agenda en mayúsculas  5. Salir");
-            resp = sc.nextInt();
+            resp = leerEntero(sc);
             switch (resp) {
                 case 1:
                     String sizeTexto = leer(f);
@@ -31,7 +32,7 @@ public class AgendaMain {
                     if (letra == 'Y') {
                         try {
                             System.out.println("Introduce el nuevo tamaño");
-                            int sizeNuevo = sc.nextInt();
+                            int sizeNuevo = leerEntero(sc);
                             if (sizeNuevo > size) {
                                 escribir(sizeNuevo, f);
                             }
@@ -47,11 +48,11 @@ public class AgendaMain {
                         System.out.println("Introduce el nombre");
                         String nombre = sc.next();
                         System.out.println("Introduce el teléfono");
-                        int telefono = sc.nextInt();
+                        int telefono = leerEntero(sc);
                         try {
                         Persona p = new Persona(nombre,telefono); 
                         escribirAgenda(p);
-                        } catch (longitudTelefonoException e) {
+                        } catch (LongitudTelefonoException e) {
                         }
                     }else{
                         System.out.println("No caben más contactos");
@@ -141,4 +142,16 @@ public class AgendaMain {
         }
     }
 
+
+    // Pide un número entero y no deja seguir hasta que se escriba uno válido
+    private static int leerEntero(Scanner sc) {
+        while (true) {
+            try {
+                return sc.nextInt();
+            } catch (InputMismatchException e) {
+                System.out.println("Eso no es un número. Prueba otra vez:");
+                sc.next();
+            }
+        }
+    }
 }

@@ -1,6 +1,7 @@
 package hundirlaflota;
 
 import java.util.Arrays;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 /**
@@ -28,29 +29,31 @@ public class HundirLaFlota {
         for (int i = 0; i < tablero.length; i++) {
             Arrays.fill(tablero[i], 'A');
         }
-        int fila = (int) (Math.random()*10);
-        int col = (int) (Math.random()*10);
-        tablero[fila][col]='L';     
+        colocarBarco(tablero, 'L', 1);
+        colocarBarco(tablero, 'S', 2);
+        colocarBarco(tablero, 'B', 3);
+        colocarBarco(tablero, 'P', 4);
+    }
+
+    // Coloca un barco en horizontal en un sitio al azar donde todas sus casillas sean agua
+    private static void colocarBarco(char[][] tablero, char letra, int tamaño) {
+        int fila, col;
         do{
-        fila = (int) (Math.random()*9);
-        col = (int) (Math.random()*9);   
-        }while(!(tablero[fila][col]=='A'&&tablero[fila][col+1]=='A'));
-        tablero[fila][col]='S'; 
-        tablero[fila][col+1]='S'; 
-        do{
-        fila = (int) (Math.random()*8);
-        col = (int) (Math.random()*8);   
-        }while(!(tablero[fila][col]=='A'&&tablero[fila][col+1]=='A'&&tablero[fila][col+2]=='A'));
-        tablero[fila][col]='B'; 
-        tablero[fila][col+1]='B'; 
-        tablero[fila][col+2]='B'; 
-        do{
-        fila = (int) (Math.random()*7);
-        col = (int) (Math.random()*7);   
-        }while(!(tablero[fila][col]=='A'&&tablero[fila][col+1]=='A'&&tablero[fila][col+2]=='A'&&tablero[fila][col+3]=='A'));
-        for (int i = 0; i < 4; i++) {
-        tablero[fila][col+i]='P';
+            fila = (int) (Math.random()*tablero.length);
+            col = (int) (Math.random()*(tablero[0].length-tamaño+1));
+        }while(!hayAgua(tablero, fila, col, tamaño));
+        for (int i = 0; i < tamaño; i++) {
+            tablero[fila][col+i]=letra;
         }
+    }
+
+    private static boolean hayAgua(char[][] tablero, int fila, int col, int tamaño) {
+        for (int i = 0; i < tamaño; i++) {
+            if(tablero[fila][col+i]!='A'){
+                return false;
+            }
+        }
+        return true;
     }
 
     private static void mostrar(char[][] tablero) {
@@ -61,82 +64,67 @@ public class HundirLaFlota {
 
     private static void jugar(char[][] tablero, char[][] vacio) {
         Scanner sc = new Scanner(System.in);
-        int fila=0,col=0;
-        int contS=0;
-        int contB=0;
-        int contP=0;
-        int turnos=0;
-        int cont=0;
+        // Casillas tocadas de cada barco: lancha, submarino, buque y portaaviones
+        int contL=0, contS=0, contB=0, contP=0;
+        int fallos=0;
+        int hundidos=0;
         do{
-        mostrar(vacio);
-        System.out.println("Coordenada de la columna (0-9):");
-        col=sc.nextInt();
-        System.out.println("Coordenada de la fila (0-9):");
-        fila=sc.nextInt();
-        if(fila<0||fila>9||col<0||col>9){
-            System.out.println("Coordenadas fuera del tablero: usa números del 0 al 9");
-            continue;
-        }
-        if(vacio[fila][col]!=' '){
-            System.out.println("Ya habías disparado ahí");
-            continue;
-        }
-        char letra=tablero[fila][col];
-        switch(letra){
-            case 'A':
-                System.out.println("Agua");
-                turnos++;
-                vacio[fila][col]='A';
-                break;
-            case 'L':
-                System.out.println("¡Tocado y hundido!");
-                tablero[fila][col]='A';
-                vacio[fila][col]='L';
-                cont++;
-                break;
-            case 'S':
-                if(contS==1){
-                    System.out.println("¡Tocado y hundido!"); 
-                    cont++;
-                }else{
-                  System.out.println("¡Tocado!");
-                contS++;  
-                }      
-                tablero[fila][col]='A';
-                vacio[fila][col]='S';
-                break;
-            case 'B':
-                if(contB==2){
-                    System.out.println("¡Tocado y hundido!");
-                    cont++;
-                }else{
-                System.out.println("¡Tocado!");
-                contB++;
-                }
-                tablero[fila][col]='A';
-                vacio[fila][col]='B';
-                break;
-            case 'P':
-                if(contP==3){
-                    System.out.println("¡Tocado y hundido!");
-                    cont++;
-                }else{
-                System.out.println("¡Tocado!");
-                contP++;   
-                }        
-                tablero[fila][col]='A';
-                vacio[fila][col]='P';
-                
-        }
-            if(cont==4){
-                    System.out.println("¡Has ganado!");
-                    turnos=20;
-                }
-        }while(turnos<15);
-        if(turnos==15){
+            mostrar(vacio);
+            System.out.println("Coordenada de la columna (0-9):");
+            int col=leerEntero(sc);
+            System.out.println("Coordenada de la fila (0-9):");
+            int fila=leerEntero(sc);
+            if(fila<0||fila>9||col<0||col>9){
+                System.out.println("Coordenadas fuera del tablero: usa números del 0 al 9");
+                continue;
+            }
+            if(vacio[fila][col]!=' '){
+                System.out.println("Ya habías disparado ahí");
+                continue;
+            }
+            char letra=tablero[fila][col];
+            vacio[fila][col]=letra;
+            switch(letra){
+                case 'A':
+                    System.out.println("Agua");
+                    fallos++;
+                    break;
+                case 'L':
+                    contL++;
+                    if(tocar(contL, 1)) hundidos++;
+                    break;
+                case 'S':
+                    contS++;
+                    if(tocar(contS, 2)) hundidos++;
+                    break;
+                case 'B':
+                    contB++;
+                    if(tocar(contB, 3)) hundidos++;
+                    break;
+                case 'P':
+                    contP++;
+                    if(tocar(contP, 4)) hundidos++;
+                    break;
+            }
+        }while(fallos<15&&hundidos<4);
+        if(hundidos==4){
+            System.out.println("¡Has ganado!");
+        }else{
             System.out.println("Has perdido");
         }
     }
+
+    // Avisa de si el barco está tocado o hundido. Devuelve true si se ha hundido
+    private static boolean tocar(int tocadas, int tamaño) {
+        if(tocadas==tamaño){
+            System.out.println("¡Tocado y hundido!");
+            return true;
+        }
+        System.out.println("¡Tocado!");
+        return false;
+    }
+
+
 
     private static void rellenar1(char[][] vacio) {
         for (int i = 0; i < vacio.length; i++) {
@@ -144,4 +132,16 @@ public class HundirLaFlota {
         }
     }
     
+
+    // Pide un número entero y no deja seguir hasta que se escriba uno válido
+    private static int leerEntero(Scanner sc) {
+        while (true) {
+            try {
+                return sc.nextInt();
+            } catch (InputMismatchException e) {
+                System.out.println("Eso no es un número. Prueba otra vez:");
+                sc.next();
+            }
+        }
+    }
 }

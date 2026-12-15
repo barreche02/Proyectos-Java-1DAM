@@ -1,6 +1,7 @@
 package laberinto;
 
 import java.util.Arrays;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 /**
@@ -47,66 +48,59 @@ public class Laberinto {
 
     private static void jugar(char[][] laberinto) {
         Scanner sc = new Scanner(System.in);
-        int resp=0;
-        int col=0, fila=0;
-        int cont=0;
+        int fila=0, col=0;
+        int choques=0;
+        boolean salido=false;
         do{
-         mostrar(laberinto);  
+            mostrar(laberinto);
             System.out.println("1. Derecha  2. Izquierda  3. Arriba  4. Abajo");
-            resp=sc.nextInt();
+            int resp=leerEntero(sc);
+            // Cuánto cambian la fila y la columna según la dirección elegida
+            int df=0, dc=0;
             switch(resp){
-                case 1:
-                    if(col+1<10&&laberinto[fila][col+1]==' '){
-                    laberinto[fila][col]=' ';
-                    col++;
-                    laberinto[fila][col]='o';                      
-                    }else{
-                        System.out.println("¡Te has chocado con la pared!");
-                        cont++;
-                    }
-                    
-                    break;
-                case 2:
-                    if(col-1>-1&&laberinto[fila][col-1]==' '){
-                    laberinto[fila][col]=' ';
-                    col--;
-                    laberinto[fila][col]='o';                      
-                    }else{
-                        System.out.println("¡Te has chocado con la pared!");
-                        cont++;
-                    }
-                    break;
-                case 3:
-                    if(fila-1>-1&&laberinto[fila-1][col]==' '){
-                    laberinto[fila][col]=' ';
-                    fila--;
-                    laberinto[fila][col]='o';                     
-                    }else{
-                        System.out.println("¡Te has chocado con la pared!");
-                        cont++;
-                    }
-                    break;
-                case 4:
-                    if(fila==9&&col==9){
-                        cont=10;
-                    }else if(fila+1<10&&laberinto[fila+1][col]==' '){
-                    laberinto[fila][col]=' ';
-                    fila++;
-                    laberinto[fila][col]='o';                      
-                    }else{
-                        System.out.println("¡Te has chocado con la pared!");
-                        cont++;
-                    }
-                    break;
+                case 1: dc=1; break;
+                case 2: dc=-1; break;
+                case 3: df=-1; break;
+                case 4: df=1; break;
                 default:
-                    System.out.println("Opción no válida");                 
+                    System.out.println("Opción no válida");
+                    continue;
             }
-        }while(cont<5);
-        if(cont==5){
-            System.out.println("Has perdido");
-        }else{
+            if(fila==9&&col==9&&resp==4){
+                salido=true;
+            }else if(sePuedeMover(laberinto, fila+df, col+dc)){
+                laberinto[fila][col]=' ';
+                fila+=df;
+                col+=dc;
+                laberinto[fila][col]='o';
+            }else{
+                System.out.println("¡Te has chocado con la pared!");
+                choques++;
+            }
+        }while(choques<5&&!salido);
+        if(salido){
             System.out.println("¡Has ganado!");
+        }else{
+            System.out.println("Has perdido");
         }
     }
+
+    // Se puede pasar a una casilla si está dentro del tablero y es un pasillo
+    private static boolean sePuedeMover(char[][] laberinto, int fila, int col) {
+        return fila>=0&&fila<laberinto.length&&col>=0&&col<laberinto[0].length&&laberinto[fila][col]==' ';
+    }
+
     
+
+    // Pide un número entero y no deja seguir hasta que se escriba uno válido
+    private static int leerEntero(Scanner sc) {
+        while (true) {
+            try {
+                return sc.nextInt();
+            } catch (InputMismatchException e) {
+                System.out.println("Eso no es un número. Prueba otra vez:");
+                sc.next();
+            }
+        }
+    }
 }

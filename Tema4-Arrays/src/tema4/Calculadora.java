@@ -1,21 +1,22 @@
 package tema4;
 
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 /**
  *
  * @author Roberto Fernández Sánchez
  */
-public class calculadora {
+public class Calculadora {
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         String resp;
         do{
         System.out.println("Introduce el primer número");
-        int num1=sc.nextInt();
+        int num1=leerEntero(sc);
         System.out.println("Introduce el segundo número");
-        int num2=sc.nextInt();
+        int num2=leerEntero(sc);
         System.out.println("Escribe la operación: suma  resta  multiplicacion  division  potencia  salir");
         resp=sc.next();
         switch(resp){
@@ -66,4 +67,16 @@ public class calculadora {
     }
     
     
+
+    // Pide un número entero y no deja seguir hasta que se escriba uno válido
+    private static int leerEntero(Scanner sc) {
+        while (true) {
+            try {
+                return sc.nextInt();
+            } catch (InputMismatchException e) {
+                System.out.println("Eso no es un número. Prueba otra vez:");
+                sc.next();
+            }
+        }
+    }
 }

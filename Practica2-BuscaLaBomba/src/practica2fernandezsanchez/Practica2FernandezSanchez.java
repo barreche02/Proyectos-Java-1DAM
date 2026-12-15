@@ -1,5 +1,6 @@
 package practica2fernandezsanchez;
 
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 /**
@@ -11,7 +12,7 @@ public class Practica2FernandezSanchez {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         System.out.println("Introduce el tamaño del array");
-        int size = sc.nextInt();
+        int size = leerEntero(sc);
         char[] codigo = new char[size];
         rellenar(codigo);
         int num = (int) (Math.random() * size);
@@ -29,7 +30,7 @@ public class Practica2FernandezSanchez {
         }
         do {
             System.out.println("¿Dónde está la bomba?");
-            int resp = sc.nextInt();
+            int resp = leerEntero(sc);
             if (resp == num) {
                 System.out.println("¡Has acertado!");
                 salir = false;
@@ -101,10 +102,10 @@ public class Practica2FernandezSanchez {
         mostrar2(array2);
         System.out.println(" ");    
         System.out.println("¿Cuánto quieres desplazar la 'B'? (0-99)");
-        resp2 = sc.nextInt();
+        resp2 = leerEntero(sc);
         while(resp2<0||resp2>99){
         System.out.println("¿Cuánto quieres desplazar la 'B'? (0-99)");
-        resp2 = sc.nextInt();                 
+        resp2 = leerEntero(sc);                 
         }
         for (int i = 0; i < resp2; i++) {                          
                 array2[pos]='X';
@@ -166,4 +167,16 @@ public class Practica2FernandezSanchez {
         }
     }
 
+
+    // Pide un número entero y no deja seguir hasta que se escriba uno válido
+    private static int leerEntero(Scanner sc) {
+        while (true) {
+            try {
+                return sc.nextInt();
+            } catch (InputMismatchException e) {
+                System.out.println("Eso no es un número. Prueba otra vez:");
+                sc.next();
+            }
+        }
+    }
 }

@@ -1,13 +1,14 @@
 package tema4;
 
 import java.util.Arrays;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 /**
  *
  * @author Roberto Fernández Sánchez
  */
-public class arrayBidimensional {
+public class BuscaBombaMatriz {
 
     public static void main(String[] args) {
         int[][]matriz=new int[5][5];
@@ -44,9 +45,9 @@ public class arrayBidimensional {
         mostrarchar(matrizchar);
         do{
         System.out.println("¿En qué columna está la bomba?");
-        col= teclado.nextInt();
+        col= leerEntero(teclado);
         System.out.println("¿Y en qué fila?");
-        fila= teclado.nextInt();
+        fila= leerEntero(teclado);
         if(matrizchar[fila][col]=='B'){
             intentos=3;
             System.out.println("¡Has ganado!");
@@ -90,4 +91,16 @@ public class arrayBidimensional {
                 System.out.println(" ");
     }
     
+
+    // Pide un número entero y no deja seguir hasta que se escriba uno válido
+    private static int leerEntero(Scanner sc) {
+        while (true) {
+            try {
+                return sc.nextInt();
+            } catch (InputMismatchException e) {
+                System.out.println("Eso no es un número. Prueba otra vez:");
+                sc.next();
+            }
+        }
+    }
 }

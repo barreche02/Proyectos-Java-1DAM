@@ -1,5 +1,6 @@
 package practica4fernándezsánchez;
 
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 /**
@@ -18,7 +19,7 @@ public class SimuladorTamagotchi {
         }
         do{
             System.out.println("1. Mostrar el estado de todas las mascotas  2. Interactuar con una mascota  3. Dejar pasar el tiempo  4. Salir");
-            resp=sc.nextInt();
+            resp=leerEntero(sc);
             switch(resp){
                 case 1:
                     System.out.println("--------------------------- ESTADO ACTUAL ---------------------------");
@@ -32,7 +33,7 @@ public class SimuladorTamagotchi {
                     int numero=0;
                     do{
                     System.out.println("Elige una mascota (0-4)");
-                     numero=sc.nextInt();
+                     numero=leerEntero(sc);
                      if(!tamagotchis[numero].isVivo()){
                          System.out.println("Ese tamagotchi no está disponible");
                      }
@@ -72,4 +73,16 @@ public class SimuladorTamagotchi {
         }while(resp!=4&&(tamagotchis[1].isVivo()||tamagotchis[2].isVivo()||tamagotchis[3].isVivo()||tamagotchis[4].isVivo()||tamagotchis[5].isVivo()));      
     }
     
+
+    // Pide un número entero y no deja seguir hasta que se escriba uno válido
+    private static int leerEntero(Scanner sc) {
+        while (true) {
+            try {
+                return sc.nextInt();
+            } catch (InputMismatchException e) {
+                System.out.println("Eso no es un número. Prueba otra vez:");
+                sc.next();
+            }
+        }
+    }
 }

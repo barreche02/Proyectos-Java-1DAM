@@ -1,6 +1,7 @@
 package practica3fernándezsánchez;
 
 import java.util.Arrays;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 /**
@@ -43,13 +44,13 @@ public class Practica3FernándezSánchez {
         do{//Repite el menú hasta que el usuario decida salir 
             mostrar(mesas);
             System.out.println("1. Coger mesa  2. Dejar mesa  3. Mostrar nombres  4. Mesas con 'X' comensales  5. Salir");  
-            resp = sc.nextInt();
+            resp = leerEntero(sc);
             switch (resp){
                 case 1:
                     System.out.println("Introduce el nombre de la reserva");
                     String nombre = sc.next();
                     System.out.println("Introduce el número de comensales");
-                    int numComen = sc.nextInt();
+                    int numComen = leerEntero(sc);
                     int mesaLibre = mesaLibre(mesas);//Comprueba si hay alguna mesa libre y devuelve su número (o 10 si no hay)
                     if(mesaLibre!=10){//Si devuelve 10, no hay mesas disponibles
                       mesas[1][mesaLibre]=numComen; //Guarda el número de comensales en el primer array
@@ -61,7 +62,7 @@ public class Practica3FernándezSánchez {
                     break;
                 case 2:
                     System.out.println("Introduce el número de la mesa");
-                    int quitarMesa=sc.nextInt();
+                    int quitarMesa=leerEntero(sc);
                     mesas[1][quitarMesa]=0; //Quita el número de comensales de la posición indicada
                     nombres[1][quitarMesa]="no_name"; //Quita el nombre de la posición indicada
                     break;
@@ -71,7 +72,7 @@ public class Practica3FernándezSánchez {
                 case 4:
                     int cont=0;
                     System.out.println("¿Número de comensales?");
-                    int comenIgual=sc.nextInt();
+                    int comenIgual=leerEntero(sc);
                     for (int i = 0; i < mesas[0].length; i++) {
                         if(mesas[1][i]==comenIgual){//Encuentra las mesas que tengan el número de comensales indicado
                             if(!(nombres[1][i].equals("no_name"))){  //Comprueba que la reserva y el nombre los hayamos añadido nosotros                                            
@@ -120,4 +121,16 @@ public class Practica3FernándezSánchez {
         }
     }
     
+
+    // Pide un número entero y no deja seguir hasta que se escriba uno válido
+    private static int leerEntero(Scanner sc) {
+        while (true) {
+            try {
+                return sc.nextInt();
+            } catch (InputMismatchException e) {
+                System.out.println("Eso no es un número. Prueba otra vez:");
+                sc.next();
+            }
+        }
+    }
 }

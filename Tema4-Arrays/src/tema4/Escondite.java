@@ -1,12 +1,13 @@
 package tema4;
 
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 /**
  *
  * @author Roberto Fernández Sánchez
  */
-public class escondite {
+public class Escondite {
 
     public static void main(String[] args) {
         int pos=0;
@@ -107,7 +108,7 @@ public class escondite {
             switch(palabra){
                 case "sofa":
                     System.out.println("¿Posición (0-3)?");
-                    pos=sc.nextInt();
+                    pos=leerEntero(sc);
                     if(coord[0]==1&&coord[1]==pos){
                         System.out.println("¡Has encontrado al fantasma!");
                         turnos=10;
@@ -123,7 +124,7 @@ public class escondite {
                     break;
                 case "tele":
                     System.out.println("¿Posición (6-9)?");
-                    pos=sc.nextInt();
+                    pos=leerEntero(sc);
                     if(coord[0]==3&&coord[1]==pos){
                         System.out.println("¡Has encontrado al fantasma!");
                         turnos=10;
@@ -139,7 +140,7 @@ public class escondite {
                     break;
                 case "mesa":
                     System.out.println("¿Posición (3-6)?");
-                    pos=sc.nextInt();
+                    pos=leerEntero(sc);
                     if(coord[0]==5&&coord[1]==pos){
                         System.out.println("¡Has encontrado al fantasma!");
                         turnos=10;
@@ -155,7 +156,7 @@ public class escondite {
                     break;
                 case "mueble":
                     System.out.println("¿Posición (2-7)?");
-                    pos=sc.nextInt();
+                    pos=leerEntero(sc);
                     if(coord[0]==7&&coord[1]==pos){
                         System.out.println("¡Has encontrado al fantasma!");
                         turnos=10;
@@ -171,7 +172,7 @@ public class escondite {
                     break;
                 case "silla":
                     System.out.println("¿Posición (2-5)?");
-                    pos=sc.nextInt();
+                    pos=leerEntero(sc);
                     if(coord[0]==9&&coord[1]==pos){
                         System.out.println("¡Has encontrado al fantasma!");
                         turnos=10;
@@ -187,7 +188,7 @@ public class escondite {
                     break;
                 case "tv":
                     System.out.println("¿Posición (8-9)?");
-                    pos=sc.nextInt();
+                    pos=leerEntero(sc);
                     if(coord[0]==9&&coord[1]==pos){
                         System.out.println("¡Has encontrado al fantasma!");
                         turnos=10;
@@ -210,4 +211,16 @@ public class escondite {
 
     
     
+
+    // Pide un número entero y no deja seguir hasta que se escriba uno válido
+    private static int leerEntero(Scanner sc) {
+        while (true) {
+            try {
+                return sc.nextInt();
+            } catch (InputMismatchException e) {
+                System.out.println("Eso no es un número. Prueba otra vez:");
+                sc.next();
+            }
+        }
+    }
 }

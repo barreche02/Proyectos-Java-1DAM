@@ -1,6 +1,7 @@
 package robots;
 
 import java.util.Arrays;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 /**
@@ -12,7 +13,7 @@ public class RobotsMain {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         System.out.println("Introduce el tamaño del tablero");
-        int size = sc.nextInt();
+        int size = leerEntero(sc);
         int resp;
         char[][]tablero = new char [size][size];
         rellenar(tablero);
@@ -28,7 +29,7 @@ public class RobotsMain {
         }
         do{
             System.out.println("1. Barrer  2. Fregar  3. Mostrar el tablero  4. Mostrar el estado de los robots  5. Salir");
-            resp=sc.nextInt();
+            resp=leerEntero(sc);
             switch(resp){
                 case 1:
                     r.ejecutar(tablero);
@@ -58,4 +59,16 @@ public class RobotsMain {
     }
     
     
+
+    // Pide un número entero y no deja seguir hasta que se escriba uno válido
+    private static int leerEntero(Scanner sc) {
+        while (true) {
+            try {
+                return sc.nextInt();
+            } catch (InputMismatchException e) {
+                System.out.println("Eso no es un número. Prueba otra vez:");
+                sc.next();
+            }
+        }
+    }
 }

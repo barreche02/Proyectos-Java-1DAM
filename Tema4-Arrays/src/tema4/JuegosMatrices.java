@@ -1,12 +1,13 @@
 package tema4;
 
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 /**
  *
  * @author Roberto Fernández Sánchez
  */
-public class practica1B {
+public class JuegosMatrices {
     // Un solo Scanner para todo el programa: si cada juego abre el suyo, se pierden datos del teclado
     private static final Scanner sc = new Scanner(System.in);
 
@@ -18,7 +19,7 @@ public class practica1B {
         String nombre =sc.next();
         do{
          System.out.println("1. BuscaMedac  2. MemoryPez  3. Sudoku  4. Puntuaciones  5. Salir");
-        resp =sc.nextInt();
+        resp =leerEntero(sc);
         switch  (resp){
             case 1:
                 ptos1 = buscaMedac();
@@ -74,8 +75,8 @@ public class practica1B {
         do{
             mostrar(tablero1);
             System.out.println("Introduce una coordenada");  
-            int fila=sc.nextInt();
-            int col=sc.nextInt();
+            int fila=leerEntero(sc);
+            int col=leerEntero(sc);
             if(!dentro(fila,col)){
                 System.out.println("Esa casilla no existe: usa números del 0 al 2");
                 continue;
@@ -107,11 +108,11 @@ public class practica1B {
         do{
             mostrar1(tablero1);
             System.out.println("Primera coordenada");
-            int fila1=sc.nextInt();
-            int col1=sc.nextInt();
+            int fila1=leerEntero(sc);
+            int col1=leerEntero(sc);
             System.out.println("Segunda coordenada");
-            int fila2=sc.nextInt();
-            int col2=sc.nextInt();
+            int fila2=leerEntero(sc);
+            int col2=leerEntero(sc);
             if(!dentro(fila1,col1)||!dentro(fila2,col2)){
                 System.out.println("Esa casilla no existe: usa números del 0 al 2");
                 continue;
@@ -151,9 +152,9 @@ public class practica1B {
         while(fallos<3&&!completo(tablero)){
             mostrar1(tablero);
             System.out.println("Fila (0-3), columna (0-3) y número (1-4):");
-            int fila=sc.nextInt();
-            int col=sc.nextInt();
-            int num=sc.nextInt();
+            int fila=leerEntero(sc);
+            int col=leerEntero(sc);
+            int num=leerEntero(sc);
             if(fila<0||fila>3||col<0||col>3||num<1||num>4){
                 System.out.println("Valores fuera de rango");
             }else if(tablero[fila][col]!=0){
@@ -208,4 +209,16 @@ public class practica1B {
         }
     }
     
+
+    // Pide un número entero y no deja seguir hasta que se escriba uno válido
+    private static int leerEntero(Scanner sc) {
+        while (true) {
+            try {
+                return sc.nextInt();
+            } catch (InputMismatchException e) {
+                System.out.println("Eso no es un número. Prueba otra vez:");
+                sc.next();
+            }
+        }
+    }
 }

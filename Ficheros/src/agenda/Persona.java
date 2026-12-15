@@ -8,10 +8,10 @@ public class Persona {
     private String nombre;
     private int telefono;
 
-    public Persona(String nombre, int telefono) throws longitudTelefonoException{
+    public Persona(String nombre, int telefono) throws LongitudTelefonoException{
         this.nombre = nombre;
         if(telefono>99999||telefono<10000){
-            throw new longitudTelefonoException("El teléfono debe tener 5 cifras");
+            throw new LongitudTelefonoException("El teléfono debe tener 5 cifras");
         }
         this.telefono = telefono;
     }

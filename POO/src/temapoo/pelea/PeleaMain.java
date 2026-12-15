@@ -29,8 +29,8 @@ public class PeleaMain {
             j2.mostrar();            
             turnos++;
             System.out.println(" ");
-        }while(j1.vida>0&&j2.vida>0);
-        if(j1.vida>j2.vida){
+        }while(j1.getVida()>0&&j2.getVida()>0);
+        if(j1.getVida()>j2.getVida()){
             System.out.println("¡Ha ganado el jugador 1!");        
         }else{
             System.out.println("¡Ha ganado el jugador 2!");

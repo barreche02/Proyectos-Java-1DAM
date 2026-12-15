@@ -5,9 +5,9 @@ package practica6fernándezsánchez;
  * @author Roberto Fernández Sánchez
  */
 public class Dato {
-    String id;
-    double valor;
-    String unidad;
+    private String id;
+    private double valor;
+    private String unidad;
 
     public Dato(String id, double valor, String unidad) throws ErrorUnidadException{
         this.id = id;
